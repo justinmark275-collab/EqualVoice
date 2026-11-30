@@ -1,0 +1,441 @@
+/* ==========================================================
+   RIGHTSCOPE – Know Your Rights
+   Sections:
+   1. Variables   2. Base   3. Layout   4. Header and navigation
+   5. Buttons     6. Hero   7. Cards and grids   8. Search
+   9. Modal       10. Footer and misc   11. Responsive
+   ========================================================== */
+
+/* ---------- 1. Variables ---------- */
+:root {
+  --navy: #102D35;
+  --sage: #A9DCC6;
+  --cream: #F8F7F2;
+  --gold: #D9AD62;
+  --ink: #263238;
+  --card: #ffffff;
+  --line: #e3e1d8;
+  --icon: #102D35;
+  --warn: #8a5a00;
+  --header-h: 68px;      /* height of the sticky navigation bar */
+  --gutter: clamp(20px, 4vw, 48px); /* side spacing that grows with screen size */
+}
+
+/* Dark mode follows the visitor's device setting */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cream: #0c1d22;
+    --ink: #e7efe9;
+    --card: #14303a;
+    --line: #24454f;
+    --icon: #A9DCC6;
+    --warn: #e2b866;
+  }
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 10px); /* keeps headings visible under the sticky header */
+  -webkit-text-size-adjust: 100%; /* stops iPhones from resizing text in landscape */
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+}
+
+a { color: inherit; }
+img { max-width: 100%; height: auto; }
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Small outline SVG icons (menu, close and arrows), colored by the parent */
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* ---------- 3. Layout ---------- */
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  /* side padding also respects phone notches in landscape */
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+.section { padding: 56px 0; }
+.section--tinted { background: color-mix(in srgb, var(--sage) 25%, var(--cream)); }
+
+/* ---------- 4. Header and navigation ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--navy);
+  color: #fff;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* The header bar is wider than the page content, so the logo sits at the
+   left edge and the links at the right edge instead of bunching in the middle. */
+.site-header .container {
+  max-width: 1400px;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: var(--header-h);
+}
+
+.nav__logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  color: var(--sage);
+}
+
+.nav__menu {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 40px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav__menu a {
+  position: relative;
+  padding: 8px 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+/* Gold underline that grows under the link on hover or keyboard focus */
+.nav__menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+
+.nav__menu a:focus-visible::after { transform: scaleX(1); }
+
+.nav__toggle {
+  display: none; /* shown on tablets and phones */
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px; /* comfortable touch size */
+  background: none;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ---------- 5. Buttons ---------- */
+.btn {
+  display: inline-block;
+  margin: 6px;
+  min-height: 44px; /* touch-friendly */
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 99px;
+  font: 700 1rem 'DM Sans', sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.btn--primary { background: var(--gold); color: var(--navy); }
+.btn--outline { background: transparent; border: 2px solid var(--sage); color: var(--sage); }
+
+/* Text-style button used inside cards and the modal */
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: 700 0.95rem 'DM Sans', sans-serif;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 4px;
+  min-height: 44px; /* touch-friendly */
+  cursor: pointer;
+}
+
+.link-btn .icon { width: 1rem; height: 1rem; }
+
+/* ---------- 6. Hero ---------- */
+.hero {
+  background:
+    linear-gradient(90deg, rgba(16, 45, 53, 0.92) 0%, rgba(16, 45, 53, 0.78) 55%, rgba(16, 45, 53, 0.55) 100%),
+    url("image.png") right center / cover no-repeat;
+  background-color: var(--navy);
+  color: #fff;
+  text-align: center;
+  padding: clamp(64px, 12vw, 120px) 0;
+}
+
+.hero h1 { font-size: clamp(2rem, 6vw, 3.6rem); }
+.hero p { max-width: 620px; margin: 0 auto 24px; color: #d6e6dd; }
+
+/* ---------- 7. Cards and grids ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+
+.card p { margin: 0 0 12px; }
+.card__icon { color: var(--icon); margin-bottom: 8px; }
+
+/* Rights and situation cards: 4 per row on desktop, 2 on tablets, 1 on phones */
+.grid--cards { grid-template-columns: repeat(4, 1fr); }
+
+/* Equal-height cards with the "Explore More" link aligned at the bottom */
+.grid--cards .card { display: flex; flex-direction: column; }
+.grid--cards .card .link-btn { margin-top: auto; }
+
+/* Resource cards: website link revealed by the "Explore more" button */
+.reveal { margin: 0 0 12px; }
+.reveal:not([hidden]) { animation: fade-in 0.2s ease; }
+
+.resource-link {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+/* Arrow turns to point down while the link is showing */
+.link-btn[aria-expanded="true"] .icon { transform: rotate(90deg); }
+
+/* Emoji icon at the top of each rights card */
+.card__icon .emoji-icon {
+  display: inline-block;
+  font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: var(--sage);
+  color: var(--navy);
+  font-size: 0.75rem;
+}
+
+/* ---------- 8. Search ---------- */
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.search-row > * { flex: 1 1 200px; }
+
+input[type="search"],
+select {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font: 1rem 'DM Sans', sans-serif;
+}
+
+/* ---------- 9. Modal ---------- */
+.modal {
+  width: 92vw;
+  max-width: 720px;
+  max-height: 88vh;
+  max-height: 88dvh; /* accounts for mobile browser toolbars */
+  overflow-y: auto;
+  padding: 26px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.modal::backdrop { background: rgba(0, 0, 0, 0.65); }
+
+/* Smooth open and close */
+.modal[open] { animation: modal-in 0.25s ease; }
+.modal[open]::backdrop { animation: fade-in 0.25s ease; }
+.modal.is-closing { animation: modal-out 0.2s ease forwards; }
+.modal.is-closing::backdrop { animation: fade-out 0.2s ease forwards; }
+
+@keyframes modal-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+@keyframes modal-out { to { opacity: 0; transform: translateY(16px) scale(0.98); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .modal[open], .modal[open]::backdrop, .reveal:not([hidden]) { animation: none; }
+}
+
+.modal__close {
+  float: right;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.modal h4 {
+  margin: 16px 0 4px;
+  color: var(--icon);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.modal p, .modal ul { margin: 0; }
+
+/* Links inside the pop-up (agency websites) */
+.modal a {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 10. Footer and misc ---------- */
+.note { color: var(--warn); font-size: 0.85rem; }
+
+.quote {
+  margin: 28px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  text-align: center;
+  color: var(--gold);
+}
+
+.cta { text-align: center; }
+
+.site-footer {
+  padding: 28px 0;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  background: var(--navy);
+  color: #cfe3d9;
+  font-size: 0.85rem;
+}
+
+.site-footer p { margin: 0 0 8px; }
+
+/* ---------- 11. Responsive ---------- */
+
+/* Hover effects only on devices with a mouse or trackpad (avoids "stuck" hover on touch screens) */
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-2px); }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.13); }
+  .nav__menu a:hover { color: var(--gold); }
+  .nav__menu a:hover::after { transform: scaleX(1); }
+}
+
+/* Tablets: rights cards switch to 2 per row */
+@media (max-width: 1023px) {
+  .grid--cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Tablets (iPad portrait) and phones: links collapse into the menu button */
+@media (max-width: 900px) {
+  .nav__toggle { display: inline-flex; }
+
+  .nav__menu {
+    display: none;
+    position: absolute;
+    top: 100%; /* directly under the header bar */
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px var(--gutter) 16px;
+    background: var(--navy);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+  }
+
+  .nav__menu.is-open { display: flex; }
+
+  .nav__menu a {
+    display: block;
+    padding: 14px 0; /* large tap area */
+    font-size: 1.05rem;
+  }
+
+  .nav__menu a::after { display: none; }
+  .nav__menu li + li { border-top: 1px solid rgba(255, 255, 255, 0.1); }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  :root { --header-h: 60px; }
+
+  .nav__logo { font-size: 1.1rem; }
+  .section { padding: 40px 0; }
+  .hero { background-position: 70% center; } /* keeps the statue visible */
+  .hero .btn { display: block; margin: 10px auto; max-width: 320px; }
+  .modal { width: 94vw; padding: 20px; border-radius: 16px; }
+  .grid--cards { grid-template-columns: 1fr; } /* rights cards: 1 per row */
+}

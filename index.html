@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102D35">
+  <title>EQUALVOICE – Know Your Rights, Understand Your Power</title>
+  <meta name="description" content="Plain-language guides to your rights under Philippine law.">
+
+  <!-- Fonts: DM Sans (body) and Playfair Display (headings) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/test/style.css">
+</head>
+<body>
+
+  <!-- ===== Site header and navigation ===== -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav__logo" href="#top">EQUALVOICE</a>
+
+        <button class="nav__toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+        </button>
+
+        <ul class="nav__menu" id="nav-menu">
+          <li><a href="#explore">Explore Rights</a></li>
+          <li><a href="#todo">Know What To Do</a></li>
+          <li><a href="#terms">Legal Terms</a></li>
+          <li><a href="#resources">Resources</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="container">
+        <h1>KNOW YOUR RIGHTS.<br>OWN YOUR POWER.</h1>
+        <p>Understanding your rights shouldn’t be complicated. Discover the knowledge that empowers you to protect yourself, make informed decisions, and stand up for what’s right.</p>
+        <a class="btn btn--primary" href="#explore">Explore Your Rights</a>
+        <a class="btn btn--outline" href="#todo">Learn How to Protect Yourself</a>
+      </div>
+    </section>
+
+    <!-- ===== Introduction and benefits ===== -->
+    <section class="section">
+      <div class="container">
+        <h2>Your Rights. Your Everyday Life.</h2>
+        <p>Legal rights show up at school, at work, when you shop, when you chat with people, and every time you go online. This site explains them in plain language, using Philippine law as the main reference.</p>
+        <div class="grid" id="benefits"></div>
+      </div>
+    </section>
+
+    <!-- ===== Explore rights (search, filter, category cards) ===== -->
+    <section class="section section--tinted" id="explore">
+      <div class="container">
+        <h2>Explore Your Rights</h2>
+        <div class="search-row">
+          <input type="search" id="search" placeholder="Search a right, topic or situation, e.g. “my boss hasn’t paid me”" aria-label="Search rights">
+          <select id="category-filter" aria-label="Filter by category">
+            <option value="">All categories</option>
+          </select>
+        </div>
+        <div class="grid grid--cards" id="rights-cards"></div>
+        <p id="no-results" hidden>No results. Try other words such as “salary”, “scam”, “privacy” or “bullying”.</p>
+      </div>
+    </section>
+
+    <!-- ===== Know what to do ===== -->
+    <section class="section" id="todo">
+      <div class="container">
+        <h2>Know What To Do</h2>
+        <p>Pick a situation. This is general information, not personal legal advice.</p>
+        <div class="grid grid--cards" id="situations"></div>
+      </div>
+    </section>
+
+    <!-- ===== Legal terms ===== -->
+    <section class="section section--tinted" id="terms">
+      <div class="container">
+        <h2>Legal Terms Made Simple</h2>
+        <div class="grid grid--cards" id="terms-list"></div>
+      </div>
+    </section>
+
+    <!-- ===== Resources ===== -->
+    <section class="section" id="resources">
+      <div class="container">
+        <h2>Resources and References</h2>
+        <p class="note">Hotline numbers and agency procedures change. Always confirm on the official site before relying on them.</p>
+        <div class="grid grid--cards" id="resources-list"></div>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="section section--tinted" id="about">
+      <div class="container">
+        <h2>About EQUALVOICE</h2>
+        <p>EQUALVOICE was created to make legal knowledge accessible to everyone. We believe that understanding your rights should not require a law degree. Through simple explanations, practical examples, and reliable information, we aim to empower people to make informed decisions and become more aware of the protections available to them.</p>
+
+        <div class="grid">
+          <article class="card"><h3>Mission</h3><p>Explain rights in everyday language.</p></article>
+          <article class="card"><h3>Vision</h3><p>A Philippines where people know their rights and where to seek help.</p></article>
+          <article class="card"><h3>Objectives</h3><p>Educate, guide people to official agencies, and make legal information easier to understand.</p></article>
+        </div>
+
+        <blockquote class="quote">“You cannot protect your rights if you do not know what they are.”</blockquote>
+
+        <div class="cta">
+          <h3>The First Step to Protection Is Knowing.</h3>
+          <a class="btn btn--primary" href="#explore">Start Exploring</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>EQUALVOICE</strong> – Know Your Rights, Understand Your Power.</p>
+      <p>Disclaimer: EQUALVOICE provides general educational information about Philippine law. It is not legal advice and is not a substitute for a lawyer. Items marked “verify” could not be confirmed here and should be checked against official sources. The Public Attorney’s Office (PAO) and the Integrated Bar of the Philippines (IBP) may help if you need a lawyer.</p>
+    </div>
+  </footer>
+
+  <!-- ===== Pop-up used for right guides and situation steps ===== -->
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <button class="modal__close" id="modal-close" type="button" aria-label="Close">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <div id="modal-body"></div>
+  </dialog>
+
+  <script src="/test/script.js" charset="utf-8"></script>
+</body>
+</html>

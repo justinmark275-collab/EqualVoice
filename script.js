@@ -208,15 +208,48 @@ const TERMS = [
   ['Testimony', 'A statement given by a person under oath in court about what they know or witnessed.']
 ];
 
+/* Resources: name (acronym spelled out), short description, website */
 const RESOURCES = [
-  ['Official Gazette (laws)', 'https://www.officialgazette.gov.ph'],
-  ['Lawphil (Philippine laws database)', 'https://lawphil.net'],
-  ['DOLE', 'https://www.dole.gov.ph'],
-  ['DTI', 'https://www.dti.gov.ph'],
-  ['National Privacy Commission', 'https://privacy.gov.ph'],
-  ['Commission on Human Rights', 'https://chr.gov.ph'],
-  ['Public Attorney’s Office', 'https://pao.gov.ph'],
-  ['DSWD', 'https://www.dswd.gov.ph']
+  {
+    name: 'Official Gazette',
+    description: 'The Philippine government’s official journal. Publishes laws, executive orders and other public documents.',
+    url: 'https://www.officialgazette.gov.ph'
+  },
+  {
+    name: 'Lawphil (Philippine Laws Database)',
+    description: 'A free online library of Philippine laws, Supreme Court decisions and legal documents.',
+    url: 'https://lawphil.net'
+  },
+  {
+    name: 'Department of Labor and Employment (DOLE)',
+    description: 'Handles work-related concerns such as wages, overtime, workplace safety and employment complaints.',
+    url: 'https://www.dole.gov.ph'
+  },
+  {
+    name: 'Department of Trade and Industry (DTI)',
+    description: 'Protects consumers and handles complaints about products, services and online sellers.',
+    url: 'https://www.dti.gov.ph'
+  },
+  {
+    name: 'National Privacy Commission (NPC)',
+    description: 'Enforces the Data Privacy Act and takes complaints about misused or leaked personal data.',
+    url: 'https://privacy.gov.ph'
+  },
+  {
+    name: 'Commission on Human Rights (CHR)',
+    description: 'Investigates human rights violations and works to protect and promote human rights.',
+    url: 'https://chr.gov.ph'
+  },
+  {
+    name: 'Public Attorney’s Office (PAO)',
+    description: 'Gives free legal help to qualified people who cannot afford a lawyer.',
+    url: 'https://pao.gov.ph'
+  },
+  {
+    name: 'Department of Social Welfare and Development (DSWD)',
+    description: 'Provides social welfare programs and protection for children, families and vulnerable groups.',
+    url: 'https://www.dswd.gov.ph'
+  }
 ];
 
 /* ---------- 3. Navigation (mobile menu) ---------- */
@@ -238,6 +271,64 @@ document.addEventListener('click', (e) => {
   if (!e.target.closest('.nav')) setMenu(false);
 });
 window.matchMedia('(min-width: 901px)').addEventListener('change', () => setMenu(false));
+
+/* Active link: highlight the nav link of the section currently in view */
+const navLinks = [...navMenu.querySelectorAll('a[href^="#"]')];
+const navSections = navLinks.map((link) => document.querySelector(link.getAttribute('href')));
+let clickLock = null; // set while a smooth scroll started by a click is running
+
+function setActiveLink(activeLink) {
+  navLinks.forEach((link) => {
+    const isActive = link === activeLink;
+    link.classList.toggle('is-active', isActive);
+    if (isActive) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+// Unlock once scrolling has been quiet for 150ms, then re-check where we are
+function lockUntilScrollEnds() {
+  clearTimeout(clickLock);
+  clickLock = setTimeout(() => { clickLock = null; updateActiveLink(); }, 150);
+}
+
+// The "reading line" sits just below the sticky header (a little past scroll-padding-top)
+function updateActiveLink() {
+  if (clickLock) return;
+  const headerHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 68;
+  const line = headerHeight + 20;
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+
+  let current = null; // stays null above #explore (hero area), which clears every link
+  navSections.forEach((section, i) => {
+    if (section && section.getBoundingClientRect().top <= line) current = navLinks[i];
+  });
+  if (atBottom) current = navLinks[navLinks.length - 1]; // a short last section can't reach the line
+  setActiveLink(current);
+}
+
+// Any in-page link (menu, logo, hero buttons) sets the active link right away
+// and holds it until the smooth scroll has finished
+document.addEventListener('click', (e) => {
+  const anchor = e.target.closest('a[href^="#"]');
+  if (!anchor) return;
+  const href = anchor.getAttribute('href');
+  setActiveLink(navLinks.find((link) => link.getAttribute('href') === href) || null);
+  lockUntilScrollEnds();
+});
+
+// While locked, scrolling just extends the lock; otherwise update at most once per frame
+let frameQueued = false;
+window.addEventListener('scroll', () => {
+  if (clickLock) { lockUntilScrollEnds(); return; }
+  if (frameQueued) return;
+  frameQueued = true;
+  requestAnimationFrame(() => { frameQueued = false; updateActiveLink(); });
+}, { passive: true });
+
+window.addEventListener('resize', updateActiveLink);
+window.addEventListener('load', updateActiveLink);
+updateActiveLink();
 
 /* ---------- 4. Modal ---------- */
 const modal = $('#modal');
@@ -339,8 +430,10 @@ function renderRights() {
 
     shown++;
     cardsBox.append(createEl('article', `
-      <div class="card__icon">${emojiIcon(CATEGORIES[r.category])}</div>
-      <span class="tag">${r.category}</span>
+      <div class="card__head">
+        <div class="card__icon">${emojiIcon(CATEGORIES[r.category])}</div>
+        <span class="card__category">${r.category}</span>
+      </div>
       <h3>${r.title}</h3>
       <p>${r.summary}</p>
       <button class="link-btn" type="button" data-guide="${index}">Explore More ${ARROW_SVG}</button>`, 'card'));
@@ -375,31 +468,16 @@ function renderStaticCards() {
   BENEFITS.forEach(([title, text]) => $('#benefits').append(createEl('article', `<h3>${title}</h3><p>${text}</p>`, 'card')));
   TERMS.forEach(([term, meaning]) => $('#terms-list').append(createEl('article', `<h3>${term}</h3><p>${meaning}</p>`, 'card')));
 
-  // Resource cards: the website link stays hidden until "Explore more" is clicked
-  RESOURCES.forEach(([name, url], index) => {
-    const panelId = `resource-link-${index}`;
+  // Resource cards: "Explore more" is a normal link that opens the official website in a new tab
+  RESOURCES.forEach(({ name, description, url }) => {
     $('#resources-list').append(createEl('article', `
       <h3>${name}</h3>
-      <div class="reveal" id="${panelId}" hidden>
-        <a class="resource-link" href="${url}" target="_blank" rel="noopener noreferrer">${url.replace('https://', '')}</a>
-      </div>
-      <button class="link-btn" type="button" data-resource-toggle aria-expanded="false" aria-controls="${panelId}">
-        <span class="link-btn__label">Explore more</span> ${ARROW_SVG}
-      </button>`, 'card'));
+      <p>${description}</p>
+      <a class="link-btn" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Explore more: ${name} (opens in a new tab)">
+        Explore more ${ARROW_SVG}
+      </a>`, 'card'));
   });
 }
-
-/* Show or hide the website link inside a resource card */
-$('#resources-list').addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-resource-toggle]');
-  if (!btn) return;
-
-  const panel = document.getElementById(btn.getAttribute('aria-controls'));
-  const willOpen = panel.hidden; // hidden now, so it is about to open
-  panel.hidden = !willOpen;
-  btn.setAttribute('aria-expanded', willOpen);
-  btn.querySelector('.link-btn__label').textContent = willOpen ? 'Hide link' : 'Explore more';
-});
 
 /* ---------- 8. Start-up ---------- */
 Object.keys(CATEGORIES).forEach((name) => categoryFilter.append(new Option(name, name)));

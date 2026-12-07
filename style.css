@@ -158,6 +158,10 @@ img { max-width: 100%; height: auto; }
 
 .nav__menu a:focus-visible::after { transform: scaleX(1); }
 
+/* Active link: the section currently in view (set by script.js) */
+.nav__menu a.is-active { color: var(--gold); }
+.nav__menu a.is-active::after { transform: scaleX(1); }
+
 .nav__toggle {
   display: none; /* shown on tablets and phones */
   align-items: center;
@@ -241,6 +245,25 @@ img { max-width: 100%; height: auto; }
 .card p { margin: 0 0 12px; }
 .card__icon { color: var(--icon); margin-bottom: 8px; }
 
+/* Rights cards: icon and category name side by side in one header row */
+.card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 2.8rem; /* same header height on every card, even if a name wraps to two lines */
+  margin-bottom: 10px;
+}
+
+.card__head .card__icon { margin-bottom: 0; }
+
+.card__category {
+  min-width: 0; /* lets a long name wrap instead of pushing the card wider */
+  color: var(--icon);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
 /* Rights and situation cards: 4 per row on desktop, 2 on tablets, 1 on phones */
 .grid--cards { grid-template-columns: repeat(4, 1fr); }
 
@@ -248,20 +271,33 @@ img { max-width: 100%; height: auto; }
 .grid--cards .card { display: flex; flex-direction: column; }
 .grid--cards .card .link-btn { margin-top: auto; }
 
-/* Resource cards: website link revealed by the "Explore more" button */
-.reveal { margin: 0 0 12px; }
-.reveal:not([hidden]) { animation: fade-in 0.2s ease; }
+/* Rights cards share their rows (header, heading, description, link), so uneven
+   text lengths never misalign neighbouring cards. Browsers without subgrid
+   support keep the flex layout above, which still pins the link at the bottom. */
+.grid--rights { row-gap: 0; }
+.grid--rights .card { margin-bottom: 18px; } /* replaces the grid's row gap */
 
-.resource-link {
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: var(--gold);
-  text-underline-offset: 3px;
-  overflow-wrap: anywhere;
+@supports (grid-template-rows: subgrid) {
+  .grid--rights .card {
+    display: grid;
+    grid-row: span 4; /* header, heading, description, link */
+    grid-template-rows: subgrid;
+  }
 }
 
-/* Arrow turns to point down while the link is showing */
-.link-btn[aria-expanded="true"] .icon { transform: rotate(90deg); }
+/* Resource cards share their rows (title, description, link) so every
+   "Explore more" link lines up across a row. Browsers without subgrid
+   keep the flex layout above, which still pins the link to the bottom. */
+.grid--resources { row-gap: 0; }
+.grid--resources .card { margin-bottom: 18px; } /* replaces the grid's row gap */
+
+@supports (grid-template-rows: subgrid) {
+  .grid--resources .card {
+    display: grid;
+    grid-row: span 3; /* title, description, link */
+    grid-template-rows: subgrid;
+  }
+}
 
 /* Emoji icon at the top of each rights card */
 .card__icon .emoji-icon {
@@ -330,7 +366,7 @@ select {
 @keyframes fade-out { to { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .modal[open], .modal[open]::backdrop, .reveal:not([hidden]) { animation: none; }
+  .modal[open], .modal[open]::backdrop { animation: none; }
 }
 
 .modal__close {
@@ -426,6 +462,14 @@ select {
 
   .nav__menu a::after { display: none; }
   .nav__menu li + li { border-top: 1px solid rgba(255, 255, 255, 0.1); }
+
+  /* Active link in the mobile menu: gold bold text, soft gold tint and a gold bar */
+  .nav__menu a.is-active {
+    font-weight: 700;
+    background: rgba(217, 173, 98, 0.12);
+    box-shadow: inset 4px 0 0 var(--gold);
+    padding-left: 12px;
+  }
 }
 
 /* Phones */

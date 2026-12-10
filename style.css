@@ -17,6 +17,8 @@
   --line: #e3e1d8;
   --icon: #102D35;
   --warn: #8a5a00;
+  /* Dropdown arrow: an inline SVG chevron (data URIs can't use currentColor, so each theme gets its own colour) */
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23102D35' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --header-h: 68px;      /* height of the sticky navigation bar */
   --gutter: clamp(20px, 4vw, 48px); /* side spacing that grows with screen size */
 }
@@ -30,6 +32,7 @@
     --line: #24454f;
     --icon: #A9DCC6;
     --warn: #e2b866;
+    --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9DCC6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   }
 }
 
@@ -259,8 +262,10 @@ img { max-width: 100%; height: auto; }
 .card__category {
   min-width: 0; /* lets a long name wrap instead of pushing the card wider */
   color: var(--icon);
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   line-height: 1.3;
 }
 
@@ -338,6 +343,19 @@ select {
   font: 1rem 'DM Sans', sans-serif;
 }
 
+/* Category dropdown: hide the browser's arrow and draw our own 16px in from the
+   right edge. The extra right padding keeps long option names from running under it. */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 46px;
+  background-image: var(--chevron);
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  background-size: 14px;
+  cursor: pointer;
+}
+
 /* ---------- 9. Modal ---------- */
 .modal {
   width: 92vw;
@@ -407,6 +425,7 @@ select {
 }
 
 .cta { text-align: center; }
+.cta h3 { margin: 0; } /* last element in the section, so the section's own padding sets the bottom space */
 
 .site-footer {
   padding: 28px 0;
